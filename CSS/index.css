@@ -1,0 +1,281 @@
+/* Definición de variables CSS para gestionar colores y estilos globales de forma reutilizable */
+:root {
+    --primary-bg: #f4f6f9;
+    --sidebar-bg: #e2e8f0;
+    --card-bg: #ffffff;
+    --text-main: #2d3748;
+    --text-muted: #718096;
+    --accent-color: #4c51bf;
+    --accent-hover: #434190;
+    --border-radius: 12px;
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+/* Reseteo de márgenes y paddings para asegurar consistencia en todos los navegadores */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Configuración de la tipografía base y el color de fondo general del cuerpo */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--primary-bg);
+    color: var(--text-main);
+    line-height: 1.6;
+}
+
+/* Contenedor principal que utiliza Flexbox para organizar el diseño en columnas o filas según el tamaño */
+.layout-container {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    min-height: 100vh;
+}
+
+/* Estilos de la barra lateral izquierda usando Flexbox para alinear el contenido al centro */
+.sidebar {
+    flex: 1 1 300px;
+    background-color: var(--sidebar-bg);
+    padding: 2.5rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+/* Configuración de la imagen de perfil para que sea circular y tenga un tamaño fijo */
+.profile-photo img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow);
+}
+
+/* Estilo para el nombre principal en la barra lateral con el color de acento */
+.sidebar h1 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: var(--accent-color);
+}
+
+/* Estilo para el subtítulo académico con colores suavizados */
+.sidebar h2 {
+    font-size: 1rem;
+    font-weight: normal;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+/* Contenedor Flexbox para los enlaces de contacto dispuestos en columna */
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+}
+
+/* Estilo de los botones de contacto con bordes redondeados y sombra */
+.contact-links a {
+    background-color: var(--card-bg);
+    color: var(--text-main);
+    text-decoration: none;
+    padding: 0.8rem 1rem;
+    border-radius: var(--border-radius);
+    font-weight: 600;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+/* Efecto hover para resaltar los enlaces de contacto mediante cambio de color y escala */
+.contact-links a:hover {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+/* Contenedor del contenido principal que ocupa el espacio restante usando Flexbox */
+.main-content {
+    flex: 3 1 600px;
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Diseño de las secciones principales como tarjetas blancas con bordes redondeados */
+section {
+    background-color: var(--card-bg);
+    padding: 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+/* Títulos de sección con un borde lateral decorativo para jerarquización visual */
+section h3 {
+    margin-bottom: 1.5rem;
+    color: var(--text-main);
+    border-left: 4px solid var(--accent-color);
+    padding-left: 0.8rem;
+    font-size: 1.25rem;
+}
+
+/* Grid flexible para organizar elementos secundarios en filas que envuelven su contenido */
+.flex-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+/* Estilo para los artículos individuales de formación y experiencia dentro de la cuadrícula */
+.item {
+    flex: 1 1 250px;
+    background-color: var(--primary-bg);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    transition: transform 0.3s ease;
+}
+
+/* Títulos de cuarto nivel para los nombres de los títulos o puestos */
+.item h4 {
+    margin-bottom: 0.5rem;
+    font-size: 1rem;
+    color: var(--text-main);
+}
+
+/* Párrafos descriptivos dentro de los items con texto atenuado */
+.item p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Efecto de elevación al pasar el ratón sobre las tarjetas de contenido */
+.item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+}
+
+/* Contenedor flex para cada habilidad técnica y su etiqueta correspondiente */
+.skill-item {
+    flex: 1 1 45%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Estilo para las etiquetas de texto de las barras de progreso */
+.skill-item label {
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Fondo de la barra de progreso que actúa como contenedor del porcentaje */
+.progress-bar {
+    width: 100%;
+    background-color: var(--sidebar-bg);
+    height: 8px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+/* Elemento interno que muestra el progreso real mediante el color de acento */
+.fill {
+    background-color: var(--accent-color);
+    height: 100%;
+    border-radius: 4px;
+}
+
+/* Modificación de tarjeta para prácticas que elimina el padding para ajustar la imagen */
+.practice-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Imagen de cabecera para las tarjetas de prácticas y proyectos */
+.practice-card img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+}
+
+/* Espaciado interno para la información de la práctica debajo de la imagen */
+.practice-info {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex-grow: 1;
+}
+
+/* Enlaces a proyectos externos resaltados con negrita y el color principal */
+.practice-info a {
+    text-decoration: none;
+    color: var(--accent-color);
+    font-weight: bold;
+    font-size: 0.9rem;
+    align-self: flex-start;
+}
+
+/* Cambio de color y subrayado al pasar el ratón sobre los enlaces de prácticas */
+.practice-info a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
+
+/* Contenedor flexible para organizar las etiquetas de habilidades en bloque */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+/* Estilo visual de "pastilla" para las etiquetas de habilidades */
+.tag {
+    background-color: var(--sidebar-bg);
+    color: var(--accent-color);
+    padding: 0.5rem 1.2rem;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+}
+
+/* Estilo del pie de página organizado con Flexbox para separar el copyright de los enlaces */
+footer {
+    background-color: var(--card-bg);
+    padding: 1.5rem 2rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Contenedor flexible para los enlaces secundarios del footer */
+.footer-links {
+    display: flex;
+    gap: 1.5rem;
+}
+
+/* Enlaces del pie de página con transición de color suave */
+.footer-links a {
+    text-decoration: none;
+    color: var(--accent-color);
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+/* Efecto visual de subrayado y cambio de tono para los enlaces del footer */
+.footer-links a:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+}
